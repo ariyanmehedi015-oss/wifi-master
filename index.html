@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiFi Master</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
+header{background:#111c30;padding:20px}
+header h2{margin:0;color:#38bdf8}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#17243a}
+button{background:#1e3a5f;color:white;border:0;padding:12px;border-radius:8px;cursor:pointer}
+main{padding:18px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#17243a;padding:18px;border-radius:12px}
+.card h3{color:#38bdf8}
+input{width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid #475569;background:#0b1220;color:white}
+section{margin-top:20px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h2>📶 WiFi Master</h2>
+<p>Network Management System</p>
+</header>
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('customers')">Customers</button>
+<button onclick="show('wifi')">WiFi Control</button>
+<button onclick="show('payments')">Payments</button>
+<button onclick="show('routers')">Routers</button>
+<button onclick="show('reports')">Reports</button>
+</nav>
+<main>
+<section id="dashboard">
+<h2>Dashboard</h2>
+<div class="cards">
+<div class="card"><h3>Customers</h3><h1 id="total">0</h1></div>
+<div class="card"><h3>Routers</h3><h1>0</h1></div>
+<div class="card"><h3>Monthly Revenue</h3><h1>৳0</h1></div>
+<div class="card"><h3>Network</h3><h1>Offline</h1></div>
+</div>
+</section>
+<section id="customers" class="hidden">
+<h2>Customer Management</h2>
+<input id="name" placeholder="Customer name">
+<input id="phone" placeholder="Phone number">
+<input id="plan" placeholder="Internet plan (e.g. 20 Mbps)">
+<button onclick="addCustomer()">Add Customer</button>
+<div id="customerList"></div>
+</section>
+<section id="wifi" class="hidden">
+<h2>WiFi Control</h2>
+<p>Router connection: Not connected</p>
+<button onclick="alert('Connect a supported router API to enable control.')">Connect Router</button>
+<p>Real WiFi control requires a supported router API and secure backend.</p>
+</section>
+<section id="payments" class="hidden">
+<h2>Payment Management</h2>
+<input placeholder="Customer name">
+<input type="number" placeholder="Amount (BDT)">
+<button onclick="alert('Payment recording will be added with the database.')">Record Payment</button>
+</section>
+<section id="routers" class="hidden">
+<h2>Router Management</h2>
+<p>Router IP: 192.168.10.1</p>
+<p>Status: Not connected</p>
+</section>
+<section id="reports" class="hidden">
+<h2>Reports</h2>
+<p>Reports will be available after connecting the database.</p>
+</section>
+</main>
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+let customers=[];
+function addCustomer(){
+let name=document.getElementById('name').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let plan=document.getElementById('plan').value.trim();
+if(!name||!phone){alert('Enter customer name and phone');return;}
+customers.push({name,phone,plan});
+document.getElementById('total').textContent=customers.length;
+document.getElementById('customerList').innerHTML=customers.map(c=>'<div class="card">'+c.name+' - '+c.phone+' - '+c.plan+'</div>').join('');
+document.getElementById('name').value='';
+document.getElementById('phone').value='';
+document.getElementById('plan').value='';
+}
+</script>
+</body>
+</html>
